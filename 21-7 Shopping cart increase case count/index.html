@@ -27,11 +27,11 @@
 
                         <div class="col-md-5 center-item">
                             <div class="input-group number-spinner">
-                                <button class="btn btn-default" id="phoneDeincrement"><i class="fas fa-minus"></i></button>
-                                <input type="number" min="0" class="form-control text-center" value="1" id="phoneQuantity">
-                                <button class="btn btn-default" id="phoneIncrement"><i class="fas fa-plus"></i></button>
+                                <button class="btn btn-default" onclick="handleProductChange('phone', false)"><i class="fas fa-minus"></i></button>
+                                <input type="number" min="0" class="form-control text-center" value="1" id="phone-count">
+                                <button class="btn btn-default" onclick="handleProductChange('phone', true)"><i class="fas fa-plus"></i></button>
                             </div>
-                            <h5>$ <span id="phonePrice">1219</span> </h5>
+                            <h5 id="phone-total">$1290</h5>
                             <img src="images/remove.png" alt="" class="remove-item">
                         </div>
                     </div>
@@ -45,9 +45,9 @@
                         </div>
                         <div class="col-md-5 center-item">
                             <div class="input-group number-spinner">
-                                <button class="btn btn-default" id="case-decrease"><i class="fas fa-minus"></i></button>
+                                <button class="btn btn-default" onclick="handleProductChange('case', false)"><i class="fas fa-minus"></i></button>
                                 <input type="number" min="0" class="form-control text-center" value="1" id="case-count">
-                                <button class="btn btn-default" id="case-increase"><i class="fas fa-plus"></i></button>
+                                <button class="btn btn-default" onclick="handleProductChange('case', true)"><i class="fas fa-plus"></i></button>
 
                             </div>
                             <h5 id="case-total">$59</span></h5>
@@ -82,16 +82,46 @@
 
 <script>
 
-    document.getElementById("case-increase").addEventListener('click', function (){
-        handleProductChange(true);
-    });
+    function handleProductChange(product, isIncrease){
+        const productInput = document.getElementById(product + '-count');
+        const productCount = parseInt(productInput.value);
+        let newProductCount = productCount;
+        if(isIncrease === true){
+            newProductCount = productCount + 1;
+        }
+        if(isIncrease === false && productCount > 0){
+            newProductCount = productCount - 1;
+        }
+        productInput.value = newProductCount;
 
+        let productTotal = 0;
+        if(product === 'phone'){
+            productTotal = newProductCount * 1219;
+        }
+        if(product === 'case'){
+            productTotal = newProductCount * 59;
+        }
+        document.getElementById(product + '-total').innerText = productTotal;
+    }
 
-    document.getElementById('case-decrease').addEventListener('click', function (){
-        handleProductChange(false);
-    })
+    /**
+    function handlePhoneChange(isIncrease){
+        const phoneInput = document.getElementById('phone-count');
+        const phoneCount = parseInt(phoneInput.value);
+        let newPhoneCount = phoneCount;
+        if(isIncrease === true){
+            newPhoneCount = phoneCount + 1;
+        }
+        if(isIncrease === false && phoneCount > 0){
+            newPhoneCount = phoneCount - 1;
+        }
+        phoneInput.value = newPhoneCount;
+        const totalPhone = newPhoneCount * 1219;
 
-    function handleProductChange(isIncrease){
+        document.getElementById('phone-total').innerText = "$" + totalPhone;
+    }
+
+    function handleCaseChange(isIncrease){
         const caseInput = document.getElementById('case-count');
         const caseCount = parseInt(caseInput.value);
         let caseNewCount = caseCount;
@@ -107,6 +137,7 @@
         const caseTotal = caseNewCount * 59;
         document.getElementById('case-total').innerText = "$" + caseTotal;
     }
+     */
 
 </script>
 
